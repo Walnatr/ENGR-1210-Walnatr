@@ -16,17 +16,19 @@ from morse_code import WORD_GAP_MS, DOT_MS, DASH_MS, SYMBOL_GAP_MS, LETTER_GAP_M
 def blink_pattern(message):
    pattern = encode_message(message)
    for letter in pattern:
-         
-    # pattern is one letter, like '...'
-        for symbol in letter:
+        if letter == ' ': 
+            hw.set_led_timed(False, WORD_GAP_MS - LETTER_GAP_MS)
+            continue
+        for i in range(len(letter)):
+            symbol = letter[i]
+            if i > 0:
+                hw.set_led_timed(False, SYMBOL_GAP_MS)   # gap BETWEEN symbols only
             if symbol == '.':
-                hw.set_led_timed(True, DOT_MS)               # dot
-                hw.set_led_timed(False, SYMBOL_GAP_MS)       # gap after a symbol
+                hw.set_led_timed(True, DOT_MS)           # dot
             elif symbol == '-':
-                hw.set_led_timed(True, DASH_MS)              # dash
-                hw.set_led_timed(False, SYMBOL_GAP_MS)       # gap after a symbol
-            else:
-                hw.set_led_timed(False, LETTER_GAP_MS)         # gap after a symbol
+                hw.set_led_timed(True, DASH_MS)          # dash
+        hw.set_led_timed(False, LETTER_GAP_MS)           # once, after each letter
+
 print("...done")
 
 
